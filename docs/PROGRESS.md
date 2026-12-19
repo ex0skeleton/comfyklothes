@@ -19,9 +19,9 @@
 - [/] Configure Upstash MCP/CLI, create Upstash Redis DB, & add REST credentials to `.env.local` *(reload/sign-in needed)*
 - [x] Install `@upstash/redis` & `@upstash/ratelimit` and implement `src/lib/redis.ts` + `src/lib/ratelimit.ts`
 - [ ] Sync `DATABASE_URL` & Upstash Redis env vars to Vercel project *(Phase 1)*
-- [ ] Configure Drizzle ORM (`drizzle.config.ts`, apparel schema, migrations)
-- [ ] Build `/api/health` checking Postgres + Redis connectivity
-- [ ] Create seed script for demo ComfyKlothes apparel catalog & variants
+- [x] Configure Drizzle ORM (`drizzle.config.ts`, modular apparel schema in `src/db/schema/`, `src/db/index.ts`, pushed to Neon)
+- [x] Build `/api/health` checking Postgres + Redis connectivity
+- [x] Create idempotent seed script (`src/db/seed.ts`) for ComfyKlothes apparel catalog & variants
 
 ## Phase 2: Authentication, OAuth & Security Baseline
 - [ ] Configure Google OAuth & GitHub OAuth apps *(User action)*

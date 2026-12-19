@@ -4,6 +4,18 @@ Plain-English explanations of every essential concept, setup step, and trade-off
 
 ---
 
+## Phase 1 (Part B): Drizzle Schema, Pooled vs. Direct Connections & Idempotent Seeding
+- **Pooled vs. Direct (`DATABASE_URL` vs. `DATABASE_URL_UNPOOLED`):**
+  App queries (`src/db/index.ts`) use Neon's `-pooler` URL so serverless bursts don't exhaust Postgres connections. Schema migrations (`drizzle.config.ts`) use `DATABASE_URL_UNPOOLED` (direct TCP/SSL) because DDL statements shouldn't run through transaction-mode PgBouncer pooling.
+- **Two Driver Transports in `src/db/index.ts`:**
+  `neon-http` runs fast single-request HTTP queries for catalog reads and `/api/health`; `Pool` (`neon-serverless`) runs atomic multi-statement transactions (`withTransaction()`) for checkout + stock decrement + webhook fulfillment.
+- **Horizontal Schema Design (`src/db/schema/`):**
+  - `products` (SEO/landing entity) vs `product_variants` (purchasable size/color SKUs) keeps SEO URLs clean while giving Meta Pixel & GA4 exact SKU/variant tracking.
+  - `webhook_events.external_event_id` (`UNIQUE`) guarantees at-most-once payment fulfillment even if gateways retry or Redis TTL expires.
+  - `analytics_events` logs `CLIENT` vs `SERVER` events with a shared `event_id` so we can measure ad-blocker recovery later.
+
+---
+
 ## Phase 1 (Part A): Serverless Postgres (Neon) & HTTP Redis (Upstash)
 - **Why Neon (`@neondatabase/serverless`) + Drizzle ORM:**
   Traditional Postgres TCP pools exhaust connections under serverless bursts. Neon provides pooled serverless connections + Git-like database branches (`neon.ts`, `neon checkout <branch>`), so test/preview environments stay isolated from production.
