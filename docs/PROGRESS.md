@@ -11,19 +11,21 @@
 - [x] Configure `.gitignore` (`!.env.example`) and create `.env.example`
 - [x] Verify `npm run lint`, `npx tsc --noEmit`, and `npm run build` pass locally
 - [x] Install & authenticate Vercel CLI (`exoskeldev-6515`) + official Vercel plugin & MCP server
-- [ ] Initial Git commit pushed to GitHub repository *(User action)*
+- [x] Initial Git commit pushed to GitHub repository (`https://github.com/ex0skeleton/comfyklothes.git`)
 - [x] Link Vercel project (`https://comfyklothes.vercel.app`) and deploy Phase 0 baseline
 
 ## Phase 1: Database, Redis & Core Domain Modeling
-- [/] Provision Neon Postgres & Upstash Redis *(User action)*
-- [ ] Configure Drizzle ORM (`drizzle.config.ts`, schema, migrations)
-- [ ] Implement Upstash Redis client, sliding-window rate limiter, and cache helpers
+- [x] Link Neon Postgres (`winter-credit-87871468`, `org-empty-dawn-66601605`) & pull env vars into `.env.local`
+- [/] Configure Upstash MCP/CLI, create Upstash Redis DB, & add REST credentials to `.env.local` *(reload/sign-in needed)*
+- [x] Install `@upstash/redis` & `@upstash/ratelimit` and implement `src/lib/redis.ts` + `src/lib/ratelimit.ts`
+- [ ] Sync `DATABASE_URL` & Upstash Redis env vars to Vercel project *(Phase 1)*
+- [ ] Configure Drizzle ORM (`drizzle.config.ts`, apparel schema, migrations)
 - [ ] Build `/api/health` checking Postgres + Redis connectivity
 - [ ] Create seed script for demo ComfyKlothes apparel catalog & variants
 
 ## Phase 2: Authentication, OAuth & Security Baseline
 - [ ] Configure Google OAuth & GitHub OAuth apps *(User action)*
-- [ ] Implement Auth (Email/Password + Google + GitHub) with RBAC (`USER`, `ADMIN`)
+- [ ] Implement Auth (Email/Password + Email Verification / Magic Link OTP + Google & GitHub OAuth) with RBAC (`USER`, `ADMIN`)
 - [ ] Add protected route middleware + Redis login rate limiting
 - [ ] Add HTTP security headers (`CSP`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`)
 

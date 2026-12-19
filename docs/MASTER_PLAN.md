@@ -8,7 +8,7 @@
 
 An **Everyday Comfort Clothing Storefront** (badged *Demo Store — Test Mode Only, No Real Charges*) selling hoodies, oversized tees, loungewear, and accessories. Every requirement fits naturally:
 - **Public Storefront & Programmatic Pages:** Collections, product pages (sizes, colors, SKUs, stock), fabric/care guides, and sizing pages (SSR, SEO, JSON-LD, AI search).
-- **Auth & OAuth:** Email + Password, Google OAuth, GitHub OAuth, plus RBAC (`USER`, `ADMIN`).
+- **Auth & OAuth:** Email + Password (with email verification), Email Magic Link / OTP sign-in, Google OAuth, GitHub OAuth, plus RBAC (`USER`, `ADMIN`).
 - **Object Storage:** Public product & lookbook imagery + **private customer deliverables** (downloadable Order Invoice PDF & Seasonal Lookbook/Care Guide PDF) unlocked via short-lived presigned URLs after purchase verification (`src/lib/storage.ts` supporting Supabase Storage with zero card hold, or Cloudflare R2).
 - **Database + Redis:** Apparel products, size/color variants, orders, entitlements, webhook logs, and analytics events in Neon Postgres (Drizzle ORM); rate limiting, catalog caching, and checkout idempotency in Upstash Redis.
 - **Checkout & Webhooks:** Sandbox checkout (Polar.sh Sandbox, Stripe Test Mode, or signed webhook simulator) with cryptographic signature verification and replay protection.

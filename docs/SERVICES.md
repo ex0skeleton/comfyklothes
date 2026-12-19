@@ -4,10 +4,10 @@
 
 | Service | Purpose | Dashboard URL | Account Email / Handle | Project / Resource Name | Status |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **GitHub** | Code & Context-as-Code | https://github.com | *(fill in)* | `comfyklothes` | Pending (Phase 0) |
+| **GitHub** | Code & Context-as-Code | https://github.com | `ex0skeleton` | `comfyklothes` (`https://github.com/ex0skeleton/comfyklothes.git`) | Configured (Phase 0) |
 | **Vercel** | Hosting (`*.vercel.app`) & Env Sync | https://vercel.com/dashboard | `exoskeldev-6515` (Team: `exo-skeleton`) | `comfyklothes` (`https://comfyklothes.vercel.app`) | Configured (Phase 0) |
-| **Neon** | Serverless Postgres | https://console.neon.tech | *(fill in)* | — | Pending (Phase 1) |
-| **Upstash** | Serverless Redis | https://console.upstash.com | *(fill in)* | — | Pending (Phase 1) |
+| **Neon** | Serverless Postgres | https://console.neon.tech/app/projects/winter-credit-87871468/ | Org `org-empty-dawn-66601605` | `ComfyKlothes` (`winter-credit-87871468`, branch `production`) | Configured (Phase 1 — `.env.local` populated) |
+| **Upstash** | Serverless Redis | https://console.upstash.com | *(pending MCP OAuth / login)* | `comfyklothes` *(pending DB creation after MCP reload)* | In Progress (Phase 1 — SDK + MCP config added) |
 | **Google Cloud** | Google OAuth App | https://console.cloud.google.com | *(fill in)* | — | Pending (Phase 2) |
 | **GitHub OAuth** | GitHub OAuth App | https://github.com/settings/developers | *(fill in)* | — | Pending (Phase 2) |
 | **Resend** | Transactional Email (Dev) | https://resend.com | *(fill in)* | — | Pending (Phase 2) |
