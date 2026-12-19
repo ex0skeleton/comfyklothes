@@ -13,15 +13,15 @@ const geistMono = Geist_Mono({
 });
 
 // [PROD-LIMITATION]: Default metadataBase falls back to localhost or *.vercel.app URL
-// because no custom domain is configured yet.
-// [PROD-UPGRADE]: Set metadataBase to https://yourdomain.com in production.
+// because comfyklothes.com is not connected yet.
+// [PROD-UPGRADE]: Set metadataBase to https://comfyklothes.com in production.
 export const metadata: Metadata = {
   title: {
-    default: "LaunchVault — Digital Assets & Developer Kits (Demo)",
-    template: "%s | LaunchVault",
+    default: "ComfyKlothes — Everyday Comfort Apparel (Demo)",
+    template: "%s | ComfyKlothes",
   },
   description:
-    "Full-stack portfolio sandbox built on Next.js, Postgres, Redis, SEO/GEO, and first-party client + server-side tracking.",
+    "Full-stack clothing storefront sandbox built on Next.js, Postgres, Redis, SEO/GEO, and first-party client + server-side tracking.",
 };
 
 export default function RootLayout({

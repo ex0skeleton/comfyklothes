@@ -1,14 +1,14 @@
-# LaunchVault
+# ComfyKlothes
 
-A portfolio-grade, **\$0-budget** full-stack digital storefront built to practice production engineering end to end:
+A portfolio-grade, **\$0-budget** full-stack clothing & apparel storefront built to practice production engineering end to end:
 
 - **Full-Stack:** Next.js (App Router, TypeScript, Tailwind CSS), Neon Postgres (Drizzle ORM), Upstash Redis
-- **Security & Auth:** Email/Password + Google & GitHub OAuth, RBAC, rate limiting, CSP & security headers, signed private downloads
+- **Security & Auth:** Email/Password + Google & GitHub OAuth, RBAC, rate limiting, CSP & security headers, signed private downloads (order invoices & lookbook PDFs)
 - **Payments (Sandbox):** Idempotent checkout + cryptographic webhook verification
-- **SEO & AI Search (GEO/AEO):** SSR/SSG, `sitemap.xml`, `robots.txt`, `llms.txt`, JSON-LD, programmatic SEO pages, Core Web Vitals
+- **SEO & AI Search (GEO/AEO):** SSR/SSG, `sitemap.xml`, `robots.txt`, `llms.txt`, JSON-LD (`Product`, `Offer`, `BreadcrumbList`, `FAQPage`), programmatic fabric/sizing guides, Core Web Vitals
 - **Client & Server-Side Tracking:** Consent Mode v2, GTM, GA4 + Measurement Protocol, Meta Pixel + CAPI (`event_id` deduplication), Postgres telemetry comparison
 
-> **Demo Notice:** Deployed on `*.vercel.app` with no custom domain for learning & portfolio demonstration. See [`docs/LIMITATIONS.md`](docs/LIMITATIONS.md) and search for `[PROD-LIMITATION]` in code for real-world production differences.
+> **Demo Notice:** Deployed on `*.vercel.app` (future domain: `comfyklothes.com`) for learning & portfolio demonstration. See [`docs/LIMITATIONS.md`](docs/LIMITATIONS.md) and search for `[PROD-LIMITATION]` in code for real-world production differences.
 
 ---
 
@@ -26,7 +26,7 @@ A portfolio-grade, **\$0-budget** full-stack digital storefront built to practic
 
 ```bash
 git clone <your-repo-url>
-cd launchvault
+cd comfyklothes
 npm install
 npx vercel link
 npx vercel env pull .env.local

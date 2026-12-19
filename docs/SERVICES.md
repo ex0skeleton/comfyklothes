@@ -4,8 +4,8 @@
 
 | Service | Purpose | Dashboard URL | Account Email / Handle | Project / Resource Name | Status |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **GitHub** | Code & Context-as-Code | https://github.com | *(fill in)* | `launchvault` | Pending (Phase 0) |
-| **Vercel** | Hosting (`*.vercel.app`) & Env Sync | https://vercel.com/dashboard | `exoskeldev-6515` (Team: `exo-skeleton`) | `launchvault` (`https://launchvault-seven.vercel.app`) | Configured (Phase 0) |
+| **GitHub** | Code & Context-as-Code | https://github.com | *(fill in)* | `comfyklothes` | Pending (Phase 0) |
+| **Vercel** | Hosting (`*.vercel.app`) & Env Sync | https://vercel.com/dashboard | `exoskeldev-6515` (Team: `exo-skeleton`) | `comfyklothes` | Configured (Phase 0) |
 | **Neon** | Serverless Postgres | https://console.neon.tech | *(fill in)* | — | Pending (Phase 1) |
 | **Upstash** | Serverless Redis | https://console.upstash.com | *(fill in)* | — | Pending (Phase 1) |
 | **Google Cloud** | Google OAuth App | https://console.cloud.google.com | *(fill in)* | — | Pending (Phase 2) |

@@ -3,8 +3,8 @@
 > **IMPORTANT:** Read this file, `docs/PROGRESS.md`, and `docs/HANDOFF.md` at the start of every session on any machine before writing code.
 
 ## Project Identity
-- **Name:** LaunchVault (Learning & Portfolio Full-Stack Storefront)
-- **Budget & Hosting Constraints:** \$0 budget, deployed on Vercel Hobby (`*.vercel.app`), **no custom domain**.
+- **Name:** ComfyKlothes (Learning & Portfolio Full-Stack Clothing Storefront)
+- **Budget & Hosting Constraints:** \$0 budget, deployed on Vercel Hobby (`*.vercel.app`), **no custom domain yet** (future domain: `comfyklothes.com`).
 - **Goal:** Production-grade engineering (Next.js App Router, Postgres, Drizzle ORM, Upstash Redis, Auth/OAuth, Private Storage, Sandbox Checkout/Webhooks, Security, Technical SEO, AI Search/GEO, Client Pixels, and Server-Side Tracking).
 
 ## Mandatory Session Workflow (Cross-Machine Continuity)

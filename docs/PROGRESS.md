@@ -12,14 +12,14 @@
 - [x] Verify `npm run lint`, `npx tsc --noEmit`, and `npm run build` pass locally
 - [x] Install & authenticate Vercel CLI (`exoskeldev-6515`) + official Vercel plugin & MCP server
 - [ ] Initial Git commit pushed to GitHub repository *(User action)*
-- [x] Link Vercel project (`https://launchvault-seven.vercel.app`) and deploy Phase 0 baseline
+- [x] Link Vercel project (`comfyklothes` on `*.vercel.app`) and deploy Phase 0 baseline
 
 ## Phase 1: Database, Redis & Core Domain Modeling
 - [/] Provision Neon Postgres & Upstash Redis *(User action)*
 - [ ] Configure Drizzle ORM (`drizzle.config.ts`, schema, migrations)
 - [ ] Implement Upstash Redis client, sliding-window rate limiter, and cache helpers
 - [ ] Build `/api/health` checking Postgres + Redis connectivity
-- [ ] Create seed script for demo digital products
+- [ ] Create seed script for demo ComfyKlothes apparel catalog & variants
 
 ## Phase 2: Authentication, OAuth & Security Baseline
 - [ ] Configure Google OAuth & GitHub OAuth apps *(User action)*
@@ -30,7 +30,7 @@
 ## Phase 3: Storage (Supabase / R2) & Admin CRUD
 - [ ] Provision Supabase Storage (or Cloudflare R2) *(User action)*
 - [ ] Implement `src/lib/storage.ts` adapter (presigned/signed URLs)
-- [ ] Generate 4–6 original demo digital assets (`.zip`/`.pdf`/`.md`)
+- [ ] Generate demo apparel images & private order invoice/care-guide PDF templates
 - [ ] Build Admin product management & secure entitlement-checked download endpoint
 
 ## Phase 4: Storefront Frontend & Checkout / Webhooks (Sandbox)
