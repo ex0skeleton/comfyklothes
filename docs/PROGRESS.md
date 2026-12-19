@@ -10,11 +10,12 @@
 - [x] Create `AGENTS.md` and `docs/` continuity framework (`MASTER_PLAN.md`, `PROGRESS.md`, `HANDOFF.md`, `LIMITATIONS.md`, `SERVICES.md`, `LEARNING_LOG.md`)
 - [x] Configure `.gitignore` (`!.env.example`) and create `.env.example`
 - [x] Verify `npm run lint`, `npx tsc --noEmit`, and `npm run build` pass locally
+- [x] Install & authenticate Vercel CLI (`exoskeldev-6515`) + official Vercel plugin & MCP server
 - [ ] Initial Git commit pushed to GitHub repository *(User action)*
-- [ ] Link Vercel project (`*.vercel.app`) and verify `vercel env pull` workflow *(User action)*
+- [x] Link Vercel project (`https://launchvault-seven.vercel.app`) and deploy Phase 0 baseline
 
 ## Phase 1: Database, Redis & Core Domain Modeling
-- [ ] Provision Neon Postgres & Upstash Redis *(User action)*
+- [/] Provision Neon Postgres & Upstash Redis *(User action)*
 - [ ] Configure Drizzle ORM (`drizzle.config.ts`, schema, migrations)
 - [ ] Implement Upstash Redis client, sliding-window rate limiter, and cache helpers
 - [ ] Build `/api/health` checking Postgres + Redis connectivity

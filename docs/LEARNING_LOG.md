@@ -1,13 +1,17 @@
 # Learning Log & Architecture Notes
 
-Plain-English explanations of every major concept we build, kept here for revision and portfolio interviews.
+Plain-English explanations of every essential concept, setup step, and trade-off we build—kept concise so you can follow and reuse them in future projects and interviews.
 
 ---
 
-## Phase 0: Context-as-Code & Environment Parity
-- **Why commit `AGENTS.md`, `PROGRESS.md`, and `HANDOFF.md`?**
-  AI coding chats are ephemeral and tied to one machine/session. Storing state in version-controlled Markdown lets any new machine or agent read the project's exact state in seconds.
-- **Why `vercel env pull .env.local`?**
-  Secrets must never enter Git history. Keeping `.env.example` in Git (variable names only) and real secrets in Vercel Project Env Vars lets any new laptop sync environment variables in one command.
-- **Why `.gitignore` uses `.env*` + `!.env.example`:**
-  Next.js scaffolds `.env*` by default, which accidentally ignores `.env.example` unless explicitly un-ignored with `!.env.example`.
+## Phase 0: Context-as-Code, CLI Tooling & Environment Parity
+- **Cross-Machine Memory (`AGENTS.md`, `docs/PROGRESS.md`, `docs/HANDOFF.md`):**
+  AI chats are tied to one machine/session. Keeping the project roadmap, active checklist, and rolling handoff notes in Git means any coding agent on a new laptop can pick up exact context in seconds.
+- **Secrets Sync (`vercel env pull .env.local`):**
+  Never commit `.env.local` to Git. Commit `.env.example` (variable names only) and store real values in Vercel Project Environment Variables. On any new machine: `git clone` → `npm install` → `vercel link` → `vercel env pull .env.local`.
+- **`.gitignore` Gotcha (`.env*` + `!.env.example`):**
+  `create-next-app` ignores `.env*` by default, which accidentally hides `.env.example` unless explicitly re-included with `!.env.example`.
+- **Next.js 16 `AGENTS.md` Managed Blocks:**
+  Next.js 16 re-writes `<!-- BEGIN:nextjs-agent-rules -->` inside `AGENTS.md` during `next dev`. Keeping those blocks committed prevents noisy dirty diffs on every run.
+- **Vercel CLI + MCP Setup:**
+  `vercel` CLI (`npm i -g vercel@latest`) handles local linking, env pulling, and deployments; the Vercel plugin + MCP server gives the coding agent direct read/inspect access to deployments, logs, and documentation.

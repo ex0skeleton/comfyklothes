@@ -30,6 +30,8 @@
 
 ## Engineering & Security Standards
 - **Language & Stack:** TypeScript (`strict`), Next.js App Router (`src/`), Tailwind CSS, Drizzle ORM (Neon Postgres), Upstash Redis.
+- **Code Style & Structure:** Keep code clean, modular/horizontal (small single-purpose files and helpers, shallow nesting, early returns), and easy to read.
+- **Educational Code Comments (Mandatory):** Write concise, practical comments explaining **purpose, why, and real-world use case** on non-trivial modules—especially tracking (Pixels, CAPI, GTM, Consent), security headers/guards, webhook signatures, Redis rate limiting/caching, storage presigned URLs, and SEO/AI-search schemas. Skip noisy comments on obvious syntax or routine boilerplate.
 - **Validation:** Validate all external inputs (API bodies, query params, webhook payloads, env vars) with Zod.
 - **Security:** Never expose secrets to `NEXT_PUBLIC_*` variables. Always verify auth + authorization (RBAC / resource ownership) server-side before issuing presigned URLs or mutating DB state.
 - **Webhooks & Payments:** Always verify cryptographic signatures on raw request bodies and enforce idempotency using DB unique constraints + Redis keys.
