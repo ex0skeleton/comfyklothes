@@ -6,11 +6,11 @@
 
 ## Session 2 — 2026-12-19 (Rebrand to ComfyKlothes, Vercel Deploy & Phase 1 Prep)
 - **Completed:**
-  - Renamed brand, local folder (`comfyklothes/`), `package.json`, `README.md`, `AGENTS.md`, `docs/*`, `.env.example`, and Vercel project (`prj_KWtahWwKDPzx3sd4gzC9aXOkd993`) to **ComfyKlothes** (future custom domain: `comfyklothes.com`).
+  - Renamed brand, local folder (`comfyklothes/`), `package.json`, `README.md`, `AGENTS.md`, `docs/*`, `.env.example`, and Vercel project (`prj_KWtahWwKDPzx3sd4gzC9aXOkd993`) to **ComfyKlothes** (future custom domain: `comfyklothes.com`), and verified live deployment at `https://comfyklothes.vercel.app` (`200 OK`).
   - Installed and authenticated Vercel CLI (`69.5.1`) as `exoskeldev-6515` + official Antigravity Vercel plugin & MCP server.
   - Updated `AGENTS.md` and `docs/LEARNING_LOG.md` with horizontal/clean code and educational comment rules.
 - **Verification Status:**
-  - Re-verifying `npm run lint`, `npx tsc --noEmit`, `npm run build`, and live Vercel `comfyklothes` production URL.
+  - `npm run lint`, `npx tsc --noEmit`, `npm run build`, and `https://comfyklothes.vercel.app` (`200 OK`) all verified.
 - **Pending User Actions:**
   1. Open `C:\Users\USER\.gemini\antigravity\scratch\comfyklothes` as your active workspace.
   2. Push local Git repo to GitHub (`git branch -M main` → `git remote add origin https://github.com/<USERNAME>/comfyklothes.git` → `git push -u origin main`).
