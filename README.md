@@ -1,36 +1,37 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# LaunchVault
 
-## Getting Started
+A portfolio-grade, **\$0-budget** full-stack digital storefront built to practice production engineering end to end:
 
-First, run the development server:
+- **Full-Stack:** Next.js (App Router, TypeScript, Tailwind CSS), Neon Postgres (Drizzle ORM), Upstash Redis
+- **Security & Auth:** Email/Password + Google & GitHub OAuth, RBAC, rate limiting, CSP & security headers, signed private downloads
+- **Payments (Sandbox):** Idempotent checkout + cryptographic webhook verification
+- **SEO & AI Search (GEO/AEO):** SSR/SSG, `sitemap.xml`, `robots.txt`, `llms.txt`, JSON-LD, programmatic SEO pages, Core Web Vitals
+- **Client & Server-Side Tracking:** Consent Mode v2, GTM, GA4 + Measurement Protocol, Meta Pixel + CAPI (`event_id` deduplication), Postgres telemetry comparison
+
+> **Demo Notice:** Deployed on `*.vercel.app` with no custom domain for learning & portfolio demonstration. See [`docs/LIMITATIONS.md`](docs/LIMITATIONS.md) and search for `[PROD-LIMITATION]` in code for real-world production differences.
+
+---
+
+## Documentation & Cross-Machine Continuity
+
+- [`AGENTS.md`](AGENTS.md) — Rules for AI coding agents on any machine
+- [`docs/MASTER_PLAN.md`](docs/MASTER_PLAN.md) — 8-phase roadmap
+- [`docs/PROGRESS.md`](docs/PROGRESS.md) — Live checklist
+- [`docs/HANDOFF.md`](docs/HANDOFF.md) — Rolling session context log
+- [`docs/SERVICES.md`](docs/SERVICES.md) — External dashboard tracker (no secrets)
+- [`docs/LIMITATIONS.md`](docs/LIMITATIONS.md) — \$0 / no-domain compromises & production upgrades
+- [`docs/LEARNING_LOG.md`](docs/LEARNING_LOG.md) — Concept notes for interviews
+
+## Switching to a New Machine
 
 ```bash
+git clone <your-repo-url>
+cd launchvault
+npm install
+npx vercel link
+npx vercel env pull .env.local
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Then tell your coding agent:
+> *"Read `AGENTS.md`, `docs/PROGRESS.md`, and `docs/HANDOFF.md`, and continue from the next step."*

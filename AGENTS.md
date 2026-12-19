@@ -1,3 +1,40 @@
+# AGENTS.md — Coding Agent Instructions & Cross-Machine Context Rules
+
+> **IMPORTANT:** Read this file, `docs/PROGRESS.md`, and `docs/HANDOFF.md` at the start of every session on any machine before writing code.
+
+## Project Identity
+- **Name:** LaunchVault (Learning & Portfolio Full-Stack Storefront)
+- **Budget & Hosting Constraints:** \$0 budget, deployed on Vercel Hobby (`*.vercel.app`), **no custom domain**.
+- **Goal:** Production-grade engineering (Next.js App Router, Postgres, Drizzle ORM, Upstash Redis, Auth/OAuth, Private Storage, Sandbox Checkout/Webhooks, Security, Technical SEO, AI Search/GEO, Client Pixels, and Server-Side Tracking).
+
+## Mandatory Session Workflow (Cross-Machine Continuity)
+1. **Session Start:**
+   - Read `docs/PROGRESS.md` to see the current phase and open checklist items.
+   - Read `docs/HANDOFF.md` (top entry) to understand the last session's context, active blockers, and next step.
+   - Check `docs/SERVICES.md` before asking the user to set up external dashboards.
+2. **During Work:**
+   - Proceed step by step—do not skip verification or rush across multiple phases at once.
+   - Never commit `.env.local` or real secrets. Only update `.env.example` with placeholder keys.
+   - Explain *why* non-obvious architectural or security choices are made.
+3. **Production Limitation Comment Convention (Mandatory):**
+   Whenever we implement a workaround, simulation, or constrained setup caused by \$0 free tiers or not owning a custom domain, add **both** inline code comments and an entry in `docs/LIMITATIONS.md`:
+   ```ts
+   // [PROD-LIMITATION]: <What is missing/simulated due to no domain or $0 tier>
+   // [PROD-UPGRADE]: <Exact change required in real paid production>
+   ```
+4. **Session End:**
+   - Update `docs/PROGRESS.md` checkboxes (`[x]`, `[/]`, `[ ]`).
+   - Prepend a concise new session entry at the top of `docs/HANDOFF.md` (completed work, files changed, manual user actions needed, exact next step).
+   - Update `docs/LEARNING_LOG.md` if new concepts were introduced.
+   - Verify `npm run lint` and `npm run build` pass before wrapping up.
+
+## Engineering & Security Standards
+- **Language & Stack:** TypeScript (`strict`), Next.js App Router (`src/`), Tailwind CSS, Drizzle ORM (Neon Postgres), Upstash Redis.
+- **Validation:** Validate all external inputs (API bodies, query params, webhook payloads, env vars) with Zod.
+- **Security:** Never expose secrets to `NEXT_PUBLIC_*` variables. Always verify auth + authorization (RBAC / resource ownership) server-side before issuing presigned URLs or mutating DB state.
+- **Webhooks & Payments:** Always verify cryptographic signatures on raw request bodies and enforce idempotency using DB unique constraints + Redis keys.
+- **Tracking & Privacy:** Gate client-side tracking behind user consent state; SHA-256 hash normalized PII before sending server-side Meta CAPI payloads; always pass matching `event_id` for Browser Pixel + Server CAPI deduplication.
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know
