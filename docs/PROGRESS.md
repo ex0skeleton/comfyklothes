@@ -1,7 +1,7 @@
 # Project Progress Tracker
 
-**Current Phase:** Phase 0 — Workspace, Repo & Continuity Foundation
-**Last Updated:** 2026-12-19
+**Current Phase:** Phase 2 — Authentication, OAuth & Security Baseline
+**Last Updated:** 2026-12-20
 
 ---
 
@@ -16,11 +16,11 @@
 
 ## Phase 1: Database, Redis & Core Domain Modeling
 - [x] Link Neon Postgres (`winter-credit-87871468`, `org-empty-dawn-66601605`) & pull env vars into `.env.local`
-- [/] Configure Upstash MCP/CLI, create Upstash Redis DB, & add REST credentials to `.env.local` *(reload/sign-in needed)*
+- [x] Configure Upstash MCP/CLI, create Upstash Redis DB (`comfyklothes-redis`, `eu-central-1`, free plan), & add REST credentials to `.env.local`
 - [x] Install `@upstash/redis` & `@upstash/ratelimit` and implement `src/lib/redis.ts` + `src/lib/ratelimit.ts`
-- [ ] Sync `DATABASE_URL` & Upstash Redis env vars to Vercel project *(Phase 1)*
+- [x] Sync `DATABASE_URL`, `DATABASE_URL_UNPOOLED`, `UPSTASH_REDIS_REST_URL`, & `UPSTASH_REDIS_REST_TOKEN` to Vercel project (`Production, Preview` as Secret; `Development` as Config)
 - [x] Configure Drizzle ORM (`drizzle.config.ts`, modular apparel schema in `src/db/schema/`, `src/db/index.ts`, pushed to Neon)
-- [x] Build `/api/health` checking Postgres + Redis connectivity
+- [x] Build `/api/health` checking Postgres + Redis connectivity (verified `"status": "healthy"` locally & on `https://comfyklothes.vercel.app/api/health`)
 - [x] Create idempotent seed script (`src/db/seed.ts`) for ComfyKlothes apparel catalog & variants
 
 ## Phase 2: Authentication, OAuth & Security Baseline

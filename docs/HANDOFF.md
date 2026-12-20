@@ -4,6 +4,26 @@
 
 ---
 
+## Session 5 (Machine 2 Catch-up & Phase 1 Complete) — 2026-12-20
+- **Completed:**
+  - **Machine 2 Setup:** Installed npm dependencies, global `vercel@69.5.1` + `neon@9.22.2` CLIs, Vercel plugin, global Neon (7) & Upstash (4) skills, and configured both **Neon** (`https://mcp.neon.tech/mcp`) and **Upstash** (`https://mcp.upstash.com/mcp`) remote MCP servers (OAuth, zero API keys on disk) in `~/.gemini/config/mcp_config.json`.
+  - **Project Links:** Authenticated Vercel (`exoskeldev-6515`) & Neon (`DEFAULT` OAuth), linked `exo-skeleton/comfyklothes` and Neon `winter-credit-87871468` (`production`), pulled Neon vars into `.env.local`.
+  - **Upstash Redis Provisioned:** Created `comfyklothes-redis` (`ae236bcd-5bf7-4536-ae8d-c492ebcc16d2`, `free` plan, `eu-central-1`, TLS enabled, `active`) via Upstash MCP; added `UPSTASH_REDIS_REST_URL` & `UPSTASH_REDIS_REST_TOKEN` to `.env.local`.
+  - **Vercel Env Sync:** Synced `DATABASE_URL`, `DATABASE_URL_UNPOOLED`, `UPSTASH_REDIS_REST_URL`, and `UPSTASH_REDIS_REST_TOKEN` to Vercel (`Production, Preview` as **Secret**; `Development` as **Config** so future machines can run `vercel env pull .env.local`).
+  - **Phase 1 Verified:** `npm run lint`, `npx tsc --noEmit`, and `npm run build` passed. Local probe succeeded (`postgres`: `1501 ms` cold wake, `redis`: `647 ms`). Deployed to production (`dpl_WLi5T3UiTxtHNeY63V1ivAvEGz7G`) and verified `GET https://comfyklothes.vercel.app/api/health` returned `"status": "healthy"` (`postgres`: `322 ms`, `redis`: `146 ms`).
+- **Files Changed:**
+  - `docs/PROGRESS.md` (marked Phase 1 complete, advanced Current Phase to Phase 2)
+  - `docs/SERVICES.md` (updated Neon & Upstash statuses)
+  - `docs/HANDOFF.md` (this entry)
+- **Manual User Actions Needed (for Phase 2):**
+  - Configure Google OAuth & GitHub OAuth apps (callback URLs for `http://localhost:3000` and `https://comfyklothes.vercel.app`).
+  - Create Resend account/API key (for email verification & magic link OTP delivery in Phase 2), and optionally enable Vercel 2FA (`https://vercel.com/account/settings/authentication?setup=authenticator`).
+  - *(Optional)* Review/commit & push the updated `docs/` files to `origin/main` so Machine 1 stays in sync.
+- **Next Session Starting Point:**
+  - Begin **Phase 2**: Auth (Email/Password + Email Verification + Magic Link OTP + Google & GitHub OAuth), RBAC (`USER`, `ADMIN`), protected route middleware + Redis login rate limiting, and HTTP security headers (`CSP`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`).
+
+---
+
 ## Session 4 (Handoff to Machine 2) — 2026-12-19
 - **Completed:**
   - **GitHub:** Repo live and synced on `main` at `https://github.com/ex0skeleton/comfyklothes.git`.
