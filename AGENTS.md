@@ -16,6 +16,7 @@
    - Proceed step by step—do not skip verification or rush across multiple phases at once.
    - Never commit `.env.local` or real secrets. Only update `.env.example` with placeholder keys.
    - Explain *why* non-obvious architectural or security choices are made.
+   - **Explanation Style:** Be technical and detailed (avoid oversimplified analogies), and clearly define every technical term when introduced so the user learns real engineering concepts directly.
 3. **Production Limitation Comment Convention (Mandatory):**
    Whenever we implement a workaround, simulation, or constrained setup caused by \$0 free tiers or not owning a custom domain, add **both** inline code comments and an entry in `docs/LIMITATIONS.md`:
    ```ts

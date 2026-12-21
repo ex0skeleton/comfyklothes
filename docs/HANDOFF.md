@@ -4,6 +4,18 @@
 
 ---
 
+## Session 6 (Phase 2 Lesson 1: Security Headers & Explanation Style) — 2026-12-21
+- **Completed:**
+  - Added static HTTP security headers in `next.config.ts` (`Content-Security-Policy`, `X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`) and set `poweredByHeader: false`.
+  - Verified `npm run lint`, `npx tsc --noEmit`, and `npm run build` pass.
+  - Recorded user's preferred explanation style in `AGENTS.md` (technical and detailed, defining technical terms when introduced; no oversimplified analogies).
+  - Updated `docs/LEARNING_LOG.md` with technical Phase 2 Lesson 1 notes and checked off security headers in `docs/PROGRESS.md`.
+- **Files Changed:** `next.config.ts`, `AGENTS.md`, `docs/PROGRESS.md`, `docs/LEARNING_LOG.md`, `docs/HANDOFF.md`.
+- **Next Session Starting Point:**
+  - Continue **Phase 2**: Next.js 16 `src/proxy.ts` + Redis rate limiting (Lesson 2A), or Auth architecture decision (Lesson 2B: Email/Password + Email Verification + Magic Link OTP + Google/GitHub OAuth + RBAC).
+
+---
+
 ## Session 5 (Machine 2 Catch-up & Phase 1 Complete) — 2026-12-20
 - **Completed:**
   - **Machine 2 Setup:** Installed npm dependencies, global `vercel@69.5.1` + `neon@9.22.2` CLIs, Vercel plugin, global Neon (7) & Upstash (4) skills, and configured both **Neon** (`https://mcp.neon.tech/mcp`) and **Upstash** (`https://mcp.upstash.com/mcp`) remote MCP servers (OAuth, zero API keys on disk) in `~/.gemini/config/mcp_config.json`.

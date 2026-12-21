@@ -27,7 +27,7 @@
 - [ ] Configure Google OAuth & GitHub OAuth apps *(User action)*
 - [ ] Implement Auth (Email/Password + Email Verification / Magic Link OTP + Google & GitHub OAuth) with RBAC (`USER`, `ADMIN`)
 - [ ] Add protected route middleware + Redis login rate limiting
-- [ ] Add HTTP security headers (`CSP`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`)
+- [x] Add HTTP security headers (`CSP`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`, `X-Content-Type-Options`)
 
 ## Phase 3: Storage (Supabase / R2) & Admin CRUD
 - [ ] Provision Supabase Storage (or Cloudflare R2) *(User action)*
